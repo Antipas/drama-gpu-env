@@ -1,0 +1,8 @@
+# Allowlist. The build context is this directory only; nothing else is sent.
+*
+!Dockerfile
+!requirements.lock
+!install_nodes.sh
+!extra_model_paths.yaml
+!smoke.sh
+!onstart.sh

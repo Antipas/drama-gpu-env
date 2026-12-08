@@ -1,0 +1,74 @@
+# Direct dependencies for the H3 + Wan 2.2 GPU runtime.
+# Resolve with:
+#   uv pip compile docker/gpu-worker/requirements.in \
+#     --python-version 3.12 \
+#     --extra-index-url https://download.pytorch.org/whl/cu130 \
+#     --index-strategy unsafe-best-match \
+#     -o docker/gpu-worker/requirements.lock
+#
+# torch*+cu130 is not on PyPI, so the extra index supplies it. unsafe-best-match
+# keeps the CUDA 13 torch build and still takes current PyPI releases for
+# everything else (the CUDA index also mirrors old copies of requests).
+# The committed lock is the source of truth for the image.
+
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+# CUDA 13, Blackwell sm_120.
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+torchaudio==2.11.0+cu130
+nvidia-nccl-cu13==2.30.7
+
+# ComfyUI a2103ae69d98d8ef94c150f5a472b89775eed929 requirements.txt
+# (torch/torchvision/torchaudio lines omitted; those are pinned above).
+comfyui-frontend-package==1.59.10
+comfyui-workflow-templates==0.11.118
+comfyui-embedded-docs==0.5.17
+torchsde
+einops
+transformers>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+aiohttp>=3.11.8
+yarl>=1.18.0
+pyyaml
+Pillow>=10.1.0
+scipy
+tqdm
+psutil
+alembic
+SQLAlchemy>=2.0.0
+filelock
+av>=17.0.0
+comfy-aimdo==0.6.0
+comfy-kitchen==0.2.42
+requests>=2.32
+simpleeval>=1.0.0
+blake3
+kornia>=0.7.1
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+PyOpenGL>=3.1.8
+comfy-angle
+
+# Qwen2.5-VL class import used by the consumer worker, plus the HTTP worker.
+fastapi>=0.115
+uvicorn>=0.30
+accelerate>=1.2.1
+# FaceDetectorYN / FaceRecognizerSF stay on the OpenCV 4 API.
+opencv-python-headless>=4.10,<5
+
+# ComfyUI-WanVideoWrapper a7439db (opencv provided by the headless wheel above)
+ftfy
+diffusers>=0.33.0
+peft>=0.17.0
+protobuf
+pyloudnorm
+gguf>=0.17.1
+
+# ComfyUI-VideoHelperSuite 775ae69
+imageio-ffmpeg
+
+packaging>=24

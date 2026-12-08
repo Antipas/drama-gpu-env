@@ -1,0 +1,24 @@
+# Loaded by the ComfyUI checkout inside the image. Weights stay on the
+# Vast /workspace volume. is_default makes these the download directories.
+vast:
+  base_path: /workspace/ComfyUI/
+  is_default: true
+  checkpoints: models/checkpoints/
+  configs: models/configs/
+  loras: models/loras/
+  vae: models/vae/
+  text_encoders: |
+    models/text_encoders/
+    models/clip/
+  diffusion_models: |
+    models/unet/
+    models/diffusion_models/
+  clip_vision: models/clip_vision/
+  embeddings: models/embeddings/
+  diffusers: models/diffusers/
+  controlnet: models/controlnet/
+  upscale_models: models/upscale_models/
+  latent_upscale_models: models/latent_upscale_models/
+  model_patches: models/model_patches/
+  audio_encoders: models/audio_encoders/
+  custom_nodes: custom_nodes/

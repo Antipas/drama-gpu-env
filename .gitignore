@@ -1,0 +1,38 @@
+# built GPU runtime tarball (published as GitHub Release parts; do not commit)
+dist/
+*.tar.zst
+*.tar.zst.sha256
+
+# weights and media
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*.p12
+.netrc
+.git-credentials
+
+.DS_Store
+*.log
