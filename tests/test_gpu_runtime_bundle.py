@@ -132,6 +132,33 @@ extract_tree "{partial}" "{store}"
     assert os.access(store / "drama-gpu" / "venv" / "bin" / "python", os.X_OK)
 
 
+def test_extract_accepts_venv_python_symlink_that_resolves_only_after_linking(tmp_path):
+    # uv venvs point bin/python at /opt/drama-gpu/python/...; on a fresh
+    # machine that target does not exist while the tree is still staged.
+    store = tmp_path / "store"
+    store.mkdir()
+    src = tmp_path / "src"
+    bindir = src / "drama-gpu" / "venv" / "bin"
+    bindir.mkdir(parents=True)
+    os.symlink("/nonexistent-drama-gpu/python/bin/python3.12", bindir / "python")
+    main = src / "drama-gpu" / "ComfyUI" / "main.py"
+    main.parent.mkdir(parents=True)
+    main.write_text("# comfy\n")
+    archive = tmp_path / "ok.tar.zst"
+    subprocess.check_call(
+        ["tar", "-C", str(src), "-I", "zstd", "-cf", str(archive), "drama-gpu"]
+    )
+    partial = store / "env.tar.zst.partial"
+    partial.write_bytes(archive.read_bytes())
+    ok = _bash(f'''
+source {FETCH}
+extract_tree "{partial}" "{store}"
+''')
+    assert ok.returncode == 0, ok.stderr
+    assert (store / "drama-gpu" / "venv" / "bin" / "python").is_symlink()
+    assert not partial.exists()
+
+
 def test_skip_runs_before_apt_and_before_any_download(tmp_path):
     root, store = _runtime(tmp_path)
     _marker(store)

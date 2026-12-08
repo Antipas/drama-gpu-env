@@ -52,7 +52,11 @@ extract_tree() {
     discard_partial "$tmp" "$stage"
     return 1
   fi
-  if [ ! -x "$stage/drama-gpu/venv/bin/python" ] || [ ! -f "$stage/drama-gpu/ComfyUI/main.py" ]; then
+  # venv/bin/python is an absolute symlink into /opt/drama-gpu/python, which
+  # does not resolve until link_runtime runs. Accept the symlink here; the
+  # resolved interpreter is checked after linking.
+  local py="$stage/drama-gpu/venv/bin/python"
+  if { [ ! -L "$py" ] && [ ! -x "$py" ]; } || [ ! -f "$stage/drama-gpu/ComfyUI/main.py" ]; then
     echo "tarball is missing drama-gpu runtime" >&2
     discard_partial "$tmp" "$stage"
     return 1
